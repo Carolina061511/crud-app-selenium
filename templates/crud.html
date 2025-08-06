@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head><title>Dashboard</title></head>
+<body>
+    <h2>Bienvenido, {{ session['user'] }}</h2>
+    <form method="post" action="/add">
+        <input type="text" name="name" placeholder="Nuevo item" required>
+        <button type="submit">Agregar</button>
+    </form>
+    <ul>
+        {% for item in items %}
+            <li>{{ item.name }} <a href="/delete/{{ item.id }}">Eliminar</a></li>
+        {% endfor %}
+    </ul>
+    <a href="/logout">Cerrar sesión</a>
+</body>
+</html>
